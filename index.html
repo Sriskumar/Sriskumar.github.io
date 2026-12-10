@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sris Kumar Sridhar — Portfolio</title>
-<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering master's student aiming at motorsport vehicle dynamics and performance engineering. It opens with a schematic lap speed trace and lists projects such as a lap-time simulator, a vehicle dynamics model and a front wing CAD study, an at-work photo gallery with captions, filters and a full-size viewer, followed by experience, education, skills and contact links. Styled like a race engineer's data sheet with condensed technical type, light icy-blue colours and a cobalt accent.">
+<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering master's student aiming at motorsport vehicle dynamics and performance engineering. It opens with a schematic lap speed trace and lists projects such as a lap-time simulator, a vehicle dynamics model and a front wing CAD study, an at-work photo gallery with captions, filters and a full-size viewer, followed by experience, education, skills and contact links. Styled like a race engineer's data sheet with condensed technical type, a white and stone-grey palette with a deep claret accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: precise, quiet, confident — an engineer's data sheet, not a sales page
    IDEA: the page behaves like a race-engineering telemetry printout
    PICTURE: a speed-vs-distance trace around Monza, corners named on the drawing
-   COLOUR and TYPE: ice-white ground, pale glacier-blue bands, deep blue ink, cobalt accent with an aqua support; Barlow Condensed + Barlow
+   COLOUR and TYPE: white ground, soft stone-grey bands, charcoal ink, one deep claret accent; Barlow Condensed + Barlow
    LAYOUT: full-width trace band up top, projects as data-sheet rows, two-column experience/education */
-:root{color-scheme:light dark;--bg:light-dark(#f6fafd,#0f1620);--ink:light-dark(#122236,#e6eef6);--mute:light-dark(#55677b,#93a6ba);--line:light-dark(#d4e2ec,#24334a);--band:light-dark(#e5f0f8,#142031);--red:light-dark(#1663e0,#62a8ff);--aqua:light-dark(#0fb5c9,#3fd6e6);--grid:light-dark(#d9e7f1,#1d2b3e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17181b);--ink:light-dark(#1f2328,#ecebe8);--mute:light-dark(#5f6670,#a2a5ab);--line:light-dark(#e3e4e7,#2c2e33);--band:light-dark(#f4f4f2,#1e2024);--red:light-dark(#8a1c2c,#e27f8b);--aqua:light-dark(#8a1c2c,#e27f8b);--grid:light-dark(#ebebe9,#26282d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -49,7 +49,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .hero .intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 56px;align-items:center}
 .facts{margin-top:28px!important}
 .me{margin:0;justify-self:end;width:100%;max-width:360px}
-.me img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 50%;border-radius:4px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgb(18 34 54/.45)}
+.me img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 50%;border-radius:4px;border:1px solid var(--line);box-shadow:0 18px 40px -26px rgb(0 0 0/.35)}
 .me figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
 .hero h1{font-size:clamp(46px,7vw,84px);font-weight:700}
 .hero p{font-size:18px;max-width:58ch;margin:16px 0 0}
@@ -234,7 +234,7 @@ dialog .bar button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14p
 </div></section>
 
 <style>
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 40px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:28px 32px}
 .skills h3{font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--red);display:inline-block}
 .skills ul{list-style:none;padding:0;margin:12px 0 0}
 .skills li{padding:5px 0;border-bottom:1px solid var(--line)}
@@ -251,7 +251,7 @@ dialog .bar button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14p
 </div></section>
 
 <style>
-.contact{background:linear-gradient(160deg,light-dark(#d6eaf7,#16283d),light-dark(#e9f7f9,#11202c));color:var(--ink)}
+.contact{background:var(--band);color:var(--ink);border-top:1px solid var(--line)}
 .contact h2{font-size:clamp(36px,5vw,56px)}
 .contact p{max-width:56ch;opacity:.85}
 .clinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin-top:28px}
@@ -289,7 +289,7 @@ const draw=()=>{
   let d=`M${pts[0][0]},${pts[0][1]}`;
   for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i],m=(a+c)/2;d+=` C${m},${b} ${m},${e} ${c},${e}`}
   const area=d+` L${x(1)},${T+h} L${x(0)},${T+h} Z`;
-  g+=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--aqua)" stop-opacity=".28"/><stop offset="1" stop-color="var(--aqua)" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#gf)"/>`;
+  g+=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--aqua)" stop-opacity=".16"/><stop offset="1" stop-color="var(--aqua)" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#gf)"/>`;
   g+=`<path id="ln" d="${d}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>`;
   C.forEach(([f,n],i)=>{
     const v=P.reduce((m,[pf,pv])=>Math.abs(pf-f)<Math.abs(m[0]-f)?[pf,pv]:m,P[0])[1];
