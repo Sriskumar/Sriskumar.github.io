@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sris Kumar Sridhar — Portfolio</title>
+<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering master's student aiming at motorsport vehicle dynamics and performance engineering. It opens with a schematic lap speed trace and lists projects such as a lap-time simulator, a vehicle dynamics model and a front wing CAD study, an at-work photo gallery with captions, filters and a full-size viewer, followed by experience, education, skills and contact links. Styled like a race engineer's data sheet with condensed technical type, light icy-blue colours and a cobalt accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, quiet, confident — an engineer's data sheet, not a sales page
+   IDEA: the page behaves like a race-engineering telemetry printout
+   PICTURE: a speed-vs-distance trace around Monza, corners named on the drawing
+   COLOUR and TYPE: ice-white ground, pale glacier-blue bands, deep blue ink, cobalt accent with an aqua support; Barlow Condensed + Barlow
+   LAYOUT: full-width trace band up top, projects as data-sheet rows, two-column experience/education */
+:root{color-scheme:light dark;--bg:light-dark(#f6fafd,#0f1620);--ink:light-dark(#122236,#e6eef6);--mute:light-dark(#55677b,#93a6ba);--line:light-dark(#d4e2ec,#24334a);--band:light-dark(#e5f0f8,#142031);--red:light-dark(#1663e0,#62a8ff);--aqua:light-dark(#0fb5c9,#3fd6e6);--grid:light-dark(#d9e7f1,#1d2b3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,44px);font-weight:700}
+h3{font-size:26px;font-weight:600}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
+.nav b{font-family:"Barlow Condensed";font-size:22px;font-weight:700;letter-spacing:.01em}
+.nav b span{color:var(--red)}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0;font-weight:500}
+.nav a{text-decoration:none;display:inline-block;padding:6px 0}
+.nav a:hover{color:var(--red)}
+</style>
+<nav class="nav"><div class="wrap">
+  <b>Sris Kumar Sridhar<span>.</span></b>
+  <ul><li><a href="#projects">Projects</a></li><li><a href="#at-work">At work</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<style>
+.hero{padding-bottom:0}
+.hero .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(46px,7vw,84px);font-weight:700}
+.hero p{font-size:18px;max-width:58ch;margin:16px 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:0}
+.facts dt{font-size:14px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-family:"Barlow Condensed";font-size:24px;font-weight:600;line-height:1.15}
+.trace{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--band)}
+.fig{position:relative;min-height:340px;max-width:1240px;margin:0 auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 14px;font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}
+.cap i{display:inline-block;width:18px;height:3px;background:var(--red);vertical-align:middle;margin-right:6px}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@media(max-width:760px){.hero .intro{grid-template-columns:1fr}.fig{min-height:260px}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Sris Kumar Sridhar</h1>
+      <p>Mechanical engineer building toward vehicle dynamics and performance engineering in motorsport. MSc student in Automotive and Motorsport at Politecnico di Milano; previously body-in-white structures at Mahindra &amp; Mahindra.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Studying</dt><dd>MSc Mechanical Eng., PoliMi</dd></div>
+      <div><dt>Focus</dt><dd>Vehicle dynamics &amp; lap simulation</dd></div>
+      <div><dt>Based in</dt><dd>Milan, Italy</dd></div>
+      <div><dt>Open to</dt><dd>Internships &amp; placements, 2027</dd></div>
+    </dl>
+  </div>
+</div></header>
+<section class="trace" aria-label="Schematic speed trace around Monza">
+  <div class="fig" id="trace"><svg role="img" aria-label="Speed against distance around Monza, with corners named"></svg></div>
+  <div class="cap"><span><i></i>Speed vs distance, Monza — schematic shape for illustration, not simulator output</span><span>From the lap-time simulator project below</span></div>
+</section>
+
+<style>
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 32px;margin-bottom:28px}
+.sec-head p{margin:0;max-width:52ch;color:var(--mute)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:16px 40px;padding:30px 0;border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj .when{font-size:14px;color:var(--mute)}
+.proj .when b{display:block;font-family:"Barlow Condensed";font-size:18px;font-weight:600;color:var(--ink)}
+.proj p{margin:10px 0 0;max-width:68ch}
+.proj ul{margin:12px 0 0;padding-left:18px}
+.proj li{margin:4px 0}
+.metric{font-family:"Barlow Condensed";font-size:44px;font-weight:700;color:var(--red);line-height:1}
+.metric+span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+.tags li{font-size:13.5px;border:1px solid var(--line);border-radius:3px;padding:2px 8px;margin:0}
+.links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600}
+.pimg{display:block;width:100%;max-width:560px;margin-top:18px;border:1px solid var(--line);border-radius:3px}
+.lead{background:var(--band);margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-top-color:transparent}
+@media(max-width:860px){.proj{grid-template-columns:1fr}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <div class="sec-head"><h2>Projects</h2><p>Self-directed builds, each one feeding the next: a ride and handling model became the core of a lap-time simulator.</p></div>
+
+  <article class="proj lead">
+    <div class="when"><b>Lap-time simulator</b>MATLAB + Python · Oct 2026 –</div>
+    <div>
+      <h3>Quasi-static lap-time simulator, calibrated on Monza</h3>
+      <p>Point-mass, quasi-static lap simulation with a load-sensitive tyre model. Track geometry (corner radius profile) is extracted from real FastF1 telemetry in Python; the vehicle model and lap solver run in MATLAB.</p>
+      <ul>
+        <li>Grip limit built from the bicycle model: lateral load transfer, tyre load sensitivity, friction circle and aerodynamic downforce</li>
+        <li>Load-sensitive tyre model with parameter identification</li>
+        <li>Next: selectable tyre sets and driver styles (conservative, aggressive, adaptive) with setup recommendations per driver</li>
+      </ul>
+      <ul class="tags"><li>MATLAB</li><li>Python</li><li>FastF1</li><li>Tyre modelling</li></ul>
+      <div class="links"><a href="https://github.com/Sriskumar/laptime-simulator-matlab">Code on GitHub</a></div>
+      <img class="pimg" src="img/project-laptime-sim.jpg" alt="" loading="lazy" onerror="this.remove()">
+    </div>
+    <div><div class="metric">≈1.9%</div><span>from Verstappen's 2025 Monza qualifying lap time</span></div>
+  </article>
+
+  <article class="proj">
+    <div class="when"><b>Vehicle dynamics model</b>MATLAB · 2026</div>
+    <div>
+      <h3>From a 7-DOF ride model to a nonlinear bicycle model</h3>
+      <p>Built from first principles and integrated with ode45. Started with a seven-degree-of-freedom ride model, then moved to a 3-DOF single-track model for combined lateral and longitudinal dynamics.</p>
+      <ul>
+        <li>Understeer gradient, handling diagram and critical speed</li>
+        <li>Lateral load transfer and tyre load sensitivity for a setup-dependent grip limit</li>
+        <li>Linearised state-space version used to check stability of the nonlinear model</li>
+      </ul>
+      <ul class="tags"><li>MATLAB</li><li>ode45</li><li>State space</li></ul>
+      <img class="pimg" src="img/project-bicycle-model.png" alt="" loading="lazy" onerror="this.remove()">
+    </div>
+    <div><div class="metric">7 → 3</div><span>degrees of freedom, ride model to handling model</span></div>
+  </article>
+
+  <article class="proj">
+    <div class="when"><b>FW26 Concept</b>3DEXPERIENCE · 2026</div>
+    <div>
+      <h3>Three-element front wing to the 2026 FIA regulations</h3>
+      <p>A front wing design study in advanced surfacing, built inside the 2026 Technical Regulations. One side of the three-element main assembly is modelled; nose and endplate development are the next stage.</p>
+      <ul class="tags"><li>3DEXPERIENCE</li><li>Advanced surfacing</li><li>FIA 2026 regs</li></ul>
+      <img class="pimg" src="img/project-fw26.png" alt="" loading="lazy" onerror="this.remove()">
+    </div>
+    <div><div class="metric">3</div><span>wing elements, CAD stage</span></div>
+  </article>
+
+  <article class="proj">
+    <div class="when"><b>Tyre model</b>C++ · planned</div>
+    <div>
+      <h3>A tyre model for Formula Student use</h3>
+      <p>The next build: a tyre model written in C++, aimed at being genuinely useful to a Formula Student team, and a way to move the simulation work beyond MATLAB.</p>
+      <ul class="tags"><li>C++</li><li>Formula Student</li></ul>
+    </div>
+    <div class="mute">In planning</div>
+  </article>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
+.filters button{font:500 15px Barlow,sans-serif;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:3px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 24px}
+.gal figure{margin:0}
+.gal button.ph{display:block;width:100%;padding:0;border:0;background:var(--band);cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute);font-size:14px;border:1px dashed var(--line);background:repeating-linear-gradient(135deg,transparent 0 12px,var(--grid) 12px 13px)}
+.gal figcaption{margin-top:10px;font-size:15px}
+.gal figcaption b{display:block;font-family:"Barlow Condensed";font-size:20px;font-weight:600;line-height:1.2}
+.gal figcaption small{color:var(--mute);font-size:13.5px}
+dialog{border:0;padding:0;max-width:min(1100px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(10 12 15/.85)}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
+dialog .bar{display:flex;gap:16px;align-items:start;justify-content:space-between;padding:14px 18px}
+dialog .bar button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none}
+.note{font-size:13.5px;color:var(--mute);margin-top:20px}
+</style>
+<section class="band" id="at-work"><div class="wrap">
+  <div class="sec-head"><h2>At work</h2><p>Behind the projects: in the workshop, at the desk, on campus and at the track. Select a photo to see it full size.</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="gal" id="gal"></div>
+  <p class="note" id="galnote">Empty frames are waiting for your photos; each caption shows what goes there.</p>
+  <dialog id="lb"><img alt=""><div class="bar"><div id="lbcap"></div><button type="button" id="lbx">Close</button></div></dialog>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
+.row{padding:20px 0;border-top:1px solid var(--line)}
+.row h3{font-size:24px}
+.row .org{color:var(--mute);font-size:15px;margin-top:4px}
+.row p,.row ul{margin:10px 0 0}
+.row ul{padding-left:18px}.row li{margin:4px 0}
+.alt{background:var(--band)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="experience"><div class="wrap two">
+  <div>
+    <div class="sec-head"><h2>Experience</h2></div>
+    <div class="row">
+      <h3>Performance Engineer, Body Systems</h3>
+      <div class="org">Mahindra &amp; Mahindra, Automotive Division</div>
+      <ul>
+        <li>BIW structural engineering across NVH, durability and crash performance</li>
+        <li>Created design verification plans (DVP) for structural validation</li>
+      </ul>
+    </div>
+    <div class="row">
+      <h3>Chassis, Baja SAE India</h3>
+      <div class="org">Student off-road vehicle team, during BE</div>
+      <ul>
+        <li>Chassis design and analysis for national competition, with national rankings</li>
+        <li>52% drag reduction and 23% improvement in FEA accuracy</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="sec-head"><h2>Education</h2></div>
+    <div class="row">
+      <h3>MSc Mechanical Engineering</h3>
+      <div class="org">Politecnico di Milano · Automotive and Motorsport · 2026 –</div>
+      <p>Coursework includes advanced dynamics of mechanical systems, control of mechanical systems, finite element simulation (Abaqus), data analysis and energy conversion.</p>
+    </div>
+    <div class="row">
+      <h3>BE Mechanical Engineering</h3>
+      <div class="org">College of Engineering Guindy, Anna University</div>
+      <p>CGPA 8.1 / 10</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 40px}
+.skills h3{font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--red);display:inline-block}
+.skills ul{list-style:none;padding:0;margin:12px 0 0}
+.skills li{padding:5px 0;border-bottom:1px solid var(--line)}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-head"><h2>Skills</h2></div>
+  <div class="skills">
+    <div><h3>Simulation &amp; code</h3><ul><li>MATLAB (ode45, state space)</li><li>Python, FastF1 telemetry</li><li>C++ (learning)</li></ul></div>
+    <div><h3>Design &amp; analysis</h3><ul><li>CATIA V5</li><li>3DEXPERIENCE surfacing</li><li>Abaqus FEA</li></ul></div>
+    <div><h3>Engineering</h3><ul><li>Vehicle dynamics &amp; tyre modelling</li><li>Lap-time simulation</li><li>NVH, durability, crash (BIW)</li></ul></div>
+    <div><h3>Languages</h3><ul><li>English, IELTS 7.5 (C1)</li><li>Italian, A1 in progress</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:linear-gradient(160deg,light-dark(#d6eaf7,#16283d),light-dark(#e9f7f9,#11202c));color:var(--ink)}
+.contact h2{font-size:clamp(36px,5vw,56px)}
+.contact p{max-width:56ch;opacity:.85}
+.clinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin-top:28px}
+.clinks a{display:block;padding:16px 18px;text-decoration:none;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);min-height:44px}
+.clinks a:hover{border-color:var(--red)}
+.clinks small{display:block;opacity:.7;font-size:13.5px}
+.clinks span{font-family:"Barlow Condensed";font-size:22px;font-weight:600;overflow-wrap:anywhere}
+footer{padding:18px max(5vw,16px);font-size:13.5px;color:var(--mute);text-align:center}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's talk race performance</h2>
+  <p>Looking for internships and industrial placements in vehicle dynamics, simulation and performance engineering from 2027.</p>
+  <div class="clinks">
+    <a href="mailto:sriskumar.sridhar@mail.polimi.it"><small>Email</small><span>sriskumar.sridhar@mail.polimi.it</span></a>
+    <a href="https://www.linkedin.com/in/sris-kumar-sridhar-996a15226/"><small>LinkedIn</small><span>Sris Kumar Sridhar</span></a>
+    <a href="https://github.com/Sriskumar"><small>GitHub</small><span>Sriskumar</span></a>
+  </div>
+</div></section>
+<footer>© 2026 Sris Kumar Sridhar · Milan</footer>
+
+<script>
+{
+const s=document.querySelector('#trace svg');
+// schematic Monza speed profile: [fraction of lap, km/h]
+const P=[[0,300],[.09,340],[.115,345],[.125,85],[.14,95],[.2,280],[.245,300],[.275,330],[.29,120],[.305,125],[.33,250],[.365,265],[.38,180],[.405,170],[.425,250],[.5,330],[.535,340],[.55,190],[.575,180],[.61,300],[.79,345],[.81,215],[.86,240],[.93,290],[1,300]];
+const C=[[.13,'Rettifilo'],[.245,'Curva Grande'],[.297,'Roggia'],[.38,'Lesmo 1'],[.405,'Lesmo 2'],[.56,'Ascari'],[.82,'Parabolica']];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,sm=W<520;
+  const L=sm?34:52,R=sm?12:28,T=36,B=sm?28:34,w=W-L-R,h=H-T-B;
+  const x=f=>L+f*w,y=v=>T+h-(v-60)/(360-60)*h;
+  let g='';
+  for(const v of [100,200,300]){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`}
+  if(!sm)g+=`<text x="${L-8}" y="${T-14}" text-anchor="end" font-size="12" fill="var(--mute)">km/h</text>`;
+  const pts=P.map(([f,v])=>[x(f),y(v)]);
+  let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i],m=(a+c)/2;d+=` C${m},${b} ${m},${e} ${c},${e}`}
+  const area=d+` L${x(1)},${T+h} L${x(0)},${T+h} Z`;
+  g+=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--aqua)" stop-opacity=".28"/><stop offset="1" stop-color="var(--aqua)" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#gf)"/>`;
+  g+=`<path id="ln" d="${d}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  C.forEach(([f,n],i)=>{
+    const v=P.reduce((m,[pf,pv])=>Math.abs(pf-f)<Math.abs(m[0]-f)?[pf,pv]:m,P[0])[1];
+    const cx=x(f),cy=y(v)+(i%2?34:16);
+    g+=`<line x1="${cx}" x2="${cx}" y1="${y(v)+4}" y2="${cy-12}" stroke="var(--mute)" stroke-dasharray="2 3"/>`;
+    if(!sm||i%2===0)g+=`<text x="${cx}" y="${cy}" text-anchor="middle" font-size="${sm?11:13}" font-family="Barlow Condensed" font-weight="600" fill="var(--ink)">${n}</text>`;
+  });
+  g+=`<text x="${L}" y="${H-8}" font-size="12" fill="var(--mute)">Start / finish</text><text x="${W-R}" y="${H-8}" text-anchor="end" font-size="12" fill="var(--mute)">${sm?'5.79 km':'Lap distance, 5.79 km'}</text>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s.innerHTML=g;
+  const ln=s.querySelector('#ln');
+  if(!draw.done&&ln.getTotalLength){const len=ln.getTotalLength();ln.style.setProperty('--len',len);ln.style.strokeDasharray=len;ln.style.animation='draw 2.4s cubic-bezier(.4,0,.2,1) both';draw.done=true}
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+{
+// Gallery: put image files in the img/ folder and edit this list. Pictures show in this order.
+const G=[
+  {src:'img/work-baja-build.jpg',cat:'Baja SAE',title:'Building the Baja car',cap:'In the workshop: fabricating and checking the chassis.'},
+  {src:'img/work-baja-event.jpg',cat:'Baja SAE',title:'Baja SAE India, competition',cap:'With the team at the national event.'},
+  {src:'img/work-mahindra.jpg',cat:'Mahindra',title:'Body-in-white engineering at Mahindra',cap:'Product development: NVH, durability and crash work.'},
+  {src:'img/work-polimi.jpg',cat:'PoliMi',title:'Politecnico di Milano, Bovisa',cap:'Labs and project sessions on campus.'},
+  {src:'img/work-events.jpg',cat:'Motorsport events',title:'Career days and motorsport events',cap:'Meeting engineers from F1 teams and suppliers.'},
+  {src:'img/work-desk.jpg',cat:'Desk work',title:'Building the lap-time simulator',cap:'MATLAB and Monza telemetry, late nights included.'}
+];
+const gal=document.getElementById('gal'),fl=document.getElementById('filters'),lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbCap=document.getElementById('lbcap');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cats=['All',...new Set(G.map(g=>g.cat))];
+let cur='All';
+const renderF=()=>{fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('')};
+const renderG=()=>{
+  gal.innerHTML=G.map((g,i)=>cur!=='All'&&g.cat!==cur?'':`<figure><button type="button" class="ph" data-i="${i}" aria-label="Open ${esc(g.title)}"><img src="${esc(g.src)}" alt="${esc(g.title)}" loading="lazy"></button><figcaption><b>${esc(g.title)}</b>${esc(g.cap)}<br><small>${esc(g.cat)}</small></figcaption></figure>`).join('');
+  gal.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const b=im.parentElement;b.dataset.empty='1';b.style.cursor='default';b.innerHTML=`<span class="empty">Add ${esc(im.getAttribute('src'))}</span>`},{once:true}));
+};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;renderF();renderG()});
+gal.addEventListener('click',e=>{const b=e.target.closest('button.ph');if(!b||b.dataset.empty)return;const g=G[+b.dataset.i];lbImg.src=g.src;lbImg.alt=g.title;lbCap.innerHTML=`<b>${esc(g.title)}</b><br>${esc(g.cap)}`;try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+renderF();renderG();
+}
+</script>
+</body>
+</html>

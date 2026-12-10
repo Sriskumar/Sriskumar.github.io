@@ -1,0 +1,17 @@
+Put your pictures in this folder with exactly these names (lowercase).
+Missing project images are hidden; missing At work photos show an empty frame.
+
+Project images
+  project-laptime-sim.jpg     lap-time simulator result (Monza)
+  project-bicycle-model.png   bicycle model plot
+  project-fw26.png            FW26 front wing iso view
+
+At work photos
+  work-baja-build.jpg         building the Baja car
+  work-baja-event.jpg         Baja SAE India competition
+  work-mahindra.jpg           at Mahindra
+  work-polimi.jpg             PoliMi campus / labs
+  work-events.jpg             career days, motorsport events
+  work-desk.jpg               working on the lap-time simulator
+
+Tip: export as .jpg, under ~500 KB each. A .png must be renamed in index.html too if you use a different extension.
