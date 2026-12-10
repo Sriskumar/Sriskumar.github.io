@@ -13,8 +13,8 @@
    PICTURE: a speed-vs-distance trace around Monza, corners named on the drawing
    COLOUR and TYPE: white ground, soft stone-grey bands, charcoal ink, one deep claret accent; Barlow Condensed + Barlow
    LAYOUT: full-width trace band up top, projects as data-sheet rows, two-column experience/education */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17181b);--ink:light-dark(#1f2328,#ecebe8);--mute:light-dark(#5f6670,#a2a5ab);--line:light-dark(#e3e4e7,#2c2e33);--band:light-dark(#f4f4f2,#1e2024);--red:light-dark(#8a1c2c,#e27f8b);--aqua:light-dark(#8a1c2c,#e27f8b);--grid:light-dark(#ebebe9,#26282d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#17181b);--ink:light-dark(#1f2328,#ecebe8);--mute:light-dark(#5f6670,#a2a5ab);--line:light-dark(#e3e4e7,#2c2e33);--band:light-dark(#f4f4f2,#1e2024);--red:light-dark(#8a1c2c,#e27f8b);--aqua:light-dark(#8a1c2c,#e27f8b);--grid:light-dark(#ebebe9,#26282d)}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
@@ -277,7 +277,7 @@ footer{padding:18px max(5vw,16px);font-size:13.5px;color:var(--mute);text-align:
 const s=document.querySelector('#trace svg');
 // schematic Monza speed profile: [fraction of lap, km/h]
 const P=[[0,300],[.09,340],[.115,345],[.125,85],[.14,95],[.2,280],[.245,300],[.275,330],[.29,120],[.305,125],[.33,250],[.365,265],[.38,180],[.405,170],[.425,250],[.5,330],[.535,340],[.55,190],[.575,180],[.61,300],[.79,345],[.81,215],[.86,240],[.93,290],[1,300]];
-const C=[[.13,'Rettifilo'],[.245,'Curva Grande'],[.297,'Roggia'],[.38,'Lesmo 1'],[.405,'Lesmo 2'],[.56,'Ascari'],[.82,'Parabolica']];
+const C=[[.13,'Rettifilo'],[.245,'Curva Grande'],[.297,'Roggia'],[.392,'Lesmo 1 & 2'],[.56,'Ascari'],[.82,'Parabolica']];
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight,sm=W<520;
   const L=sm?34:52,R=sm?12:28,T=36,B=sm?28:34,w=W-L-R,h=H-T-B;
