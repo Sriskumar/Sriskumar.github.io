@@ -171,6 +171,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
       <ul>
         <li>Roll cage checked under static, rollover and impact load cases (ANSYS, SimSolid, LS-DYNA)</li>
         <li>TIG weld joints modelled as separately meshed surfaces in HyperMesh, so the welds are represented in the FE model</li>
+        <li>Designed and built a custom fixture for TIG welding the control arms</li>
         <li>Driver ergonomics assessed with RULA and REBA</li>
         <li>Component redesigns for weight: 4.06 kg to 2.83 kg on one part, 75 g to 48 g on another</li>
         <li>52% drag reduction and 23% improvement in FEA accuracy</li>
@@ -354,6 +355,7 @@ const ro=new ResizeObserver(draw);ro.observe(s);
 // Gallery: put image files in the img/ folder and edit this list. Pictures show in this order.
 const G=[
   {src:'img/work-baja-welding.jpg',cat:'Baja SAE',title:'Welding the roll cage',cap:'TIG welding a cage joint in the workshop.'},
+  {src:'img/work-baja-ca-jig.jpg',cat:'Baja SAE',title:'Custom jig for control arm welding',cap:'A welding fixture I built for the control arms, set up so I could TIG weld comfortably for long hours.'},
   {src:'img/work-baja-grinding.jpg',cat:'Baja SAE',title:'Finishing cage joints',cap:'Grinding welds on the roll cage.'},
   {src:'img/work-baja-cutting.jpg',cat:'Baja SAE',title:'Cutting tube stock',cap:'Preparing tubes for the chassis.'},
   {src:'img/work-baja-fixture.jpg',cat:'Baja SAE',title:'Chassis fixture',cap:'Fixture set up to hold the base tubes for welding.'},
@@ -364,7 +366,7 @@ const G=[
   {src:'img/work-baja-team.jpg',cat:'Baja SAE',title:'Team CEG Motorsports',cap:'The team at Baja SAEINDIA 2024.'},
   {src:'img/work-mahindra.jpg',cat:'Mahindra',title:'Body-in-white engineering at Mahindra',cap:'Product development: NVH, durability and crash work.'},
   {src:'img/work-polimi.jpg',cat:'PoliMi',title:'Politecnico di Milano, Bovisa',cap:'Labs and project sessions on campus.'},
-  {src:'img/work-events.jpg',cat:'Motorsport events',title:'Career days and motorsport events',cap:'Meeting engineers from F1 teams and suppliers.'},
+  {src:'img/work-baja-2026-ac.jpg',cat:'Motorsport events',title:'Baja SAEINDIA 2026, Alumni Committee',cap:'Back at Baja as part of the organising committee: technical inspection, statics and live commentary.'},
   {src:'img/work-desk.jpg',cat:'Desk work',title:'Building the lap-time simulator',cap:'MATLAB and Monza telemetry, late nights included.'}
 ];
 const gal=document.getElementById('gal'),fl=document.getElementById('filters'),lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbCap=document.getElementById('lbcap');
