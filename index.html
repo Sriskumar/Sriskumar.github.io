@@ -100,6 +100,15 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .tags li{font-size:13.5px;border:1px solid var(--line);border-radius:3px;padding:2px 8px;margin:0}
 .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600}
 .pimg{display:block;width:100%;max-width:560px;margin-top:18px;border:1px solid var(--line);border-radius:3px}
+.shots{margin-top:18px;max-width:680px}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--band);border-radius:3px;overflow:hidden;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover{border-color:var(--red)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.thumbs img{aspect-ratio:4/3;object-fit:contain}
+.proj .tags{padding-left:0}
+.shotnote{font-size:13.5px;color:var(--mute);margin:8px 0 0!important}
+@media(max-width:520px){.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lead{background:var(--band);margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-top-color:transparent}
 @media(max-width:860px){.proj{grid-template-columns:1fr}}
 </style>
@@ -143,11 +152,15 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <div class="when"><b>FW26 Concept</b>3DEXPERIENCE · 2026</div>
     <div>
       <h3>Three-element front wing to the 2026 FIA regulations</h3>
-      <p>A front wing design study in advanced surfacing, built inside the 2026 Technical Regulations. One side of the three-element main assembly is modelled; nose and endplate development are the next stage.</p>
+      <p>A front wing design study built inside the 2026 Technical Regulations. A fully parametric aerofoil section (leading- and trailing-edge angles, LE radius, TE thickness) is swept along guide curves into three elements, then the endplate is surfaced and everything trimmed. Nose development is the next stage.</p>
       <ul class="tags"><li>3DEXPERIENCE</li><li>Advanced surfacing</li><li>FIA 2026 regs</li></ul>
-      <img class="pimg" src="img/project-fw26.png" alt="" loading="lazy" onerror="this.remove()">
+      <div class="shots">
+        <button type="button" class="shot main" data-full="img/fw26-iso.jpg" data-title="FW26 Concept, iso view" data-cap="Three-element front wing and endplate surfaced in 3DEXPERIENCE CATIA to the 2026 FIA regulations."><img src="img/fw26-iso.jpg" alt="FW26 Concept, iso view" loading="lazy"></button>
+        <div class="thumbs"><button type="button" class="shot" data-full="img/fw26-profile.jpg" data-title="Parametric aerofoil section" data-cap="Section driven by LE angle 15°, TE angle 25°, LE radius 10 mm and TE thickness 2 mm, with camber curve and curvature check."><img src="img/fw26-profile.jpg" alt="Parametric aerofoil section" loading="lazy"></button><button type="button" class="shot" data-full="img/fw26-construction.jpg" data-title="Wing construction" data-cap="Sections placed along the leading- and trailing-edge guide curves for each of the three elements."><img src="img/fw26-construction.jpg" alt="Wing construction" loading="lazy"></button><button type="button" class="shot" data-full="img/fw26-side.jpg" data-title="Side view" data-cap="Three elements and the endplate after surface trimming."><img src="img/fw26-side.jpg" alt="Side view" loading="lazy"></button><button type="button" class="shot" data-full="img/fw26-front.jpg" data-title="Full span with nose outline" data-cap="Both halves of the wing with the nose box outline in red."><img src="img/fw26-front.jpg" alt="Full span with nose outline" loading="lazy"></button></div>
+        <p class="shotnote">Select an image to see it full size.</p>
+      </div>
     </div>
-    <div><div class="metric">3</div><span>wing elements, CAD stage</span></div>
+    <div><div class="metric">3</div><span>wing elements plus endplate, surfaced and trimmed</span></div>
   </article>
 
   <article class="proj">
@@ -329,6 +342,12 @@ gal.addEventListener('click',e=>{const b=e.target.closest('button.ph');if(!b||b.
 document.getElementById('lbx').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 renderF();renderG();
+}
+</script>
+<script>
+{
+const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=document.getElementById('lbcap');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-full]');if(!b)return;im.src=b.dataset.full;im.alt=b.dataset.title;cap.textContent='';const t=document.createElement('b');t.textContent=b.dataset.title;cap.append(t,document.createElement('br'),b.dataset.cap);try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
 }
 </script>
 </body>
